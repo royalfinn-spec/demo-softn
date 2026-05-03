@@ -1,0 +1,394 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans);}
+.app{background:var(--color-background-primary);max-width:390px;margin:0 auto;border:0.5px solid var(--color-border-tertiary);border-radius:16px;overflow:hidden;min-height:700px;}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;}
+.logo{font-size:16px;font-weight:500;letter-spacing:2.5px;color:var(--color-text-primary);}
+.member-badge{background:#F5C4B3;color:#712B13;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500;}
+.line-dot{width:8px;height:8px;border-radius:50%;background:#06C755;display:inline-block;margin-right:4px;}
+
+.search-wrap{padding:0 16px 12px;}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--color-background-secondary);border-radius:10px;padding:9px 12px;}
+.search-icon{width:15px;height:15px;flex-shrink:0;color:var(--color-text-secondary);}
+.search-box input{background:transparent;border:none;outline:none;font-size:14px;color:var(--color-text-primary);width:100%;}
+.search-box input::placeholder{color:var(--color-text-tertiary);}
+
+.filters-scroll{display:flex;gap:6px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none;}
+.filters-scroll::-webkit-scrollbar{display:none;}
+.chip{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--color-text-secondary);white-space:nowrap;cursor:pointer;flex-shrink:0;}
+.chip.on{background:#3D2B1F;color:#F5C4B3;border-color:#3D2B1F;}
+
+.sort-row{display:flex;align-items:center;justify-content:space-between;padding:0 16px 10px;}
+.sort-label{font-size:12px;color:var(--color-text-secondary);}
+.sort-select{font-size:12px;color:var(--color-text-secondary);background:transparent;border:none;cursor:pointer;outline:none;}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 16px;}
+.pcard{border-radius:10px;border:0.5px solid var(--color-border-tertiary);overflow:hidden;cursor:pointer;background:var(--color-background-primary);}
+.pcard-img{height:150px;background:var(--color-background-secondary);position:relative;overflow:hidden;}
+.pcard-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.pcard-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;}
+.lock-overlay{position:absolute;inset:0;background:rgba(255,255,255,0.08);display:flex;align-items:flex-end;padding:8px;}
+.origin-tag{position:absolute;top:7px;left:7px;background:rgba(0,0,0,0.52);color:white;font-size:10px;padding:2px 7px;border-radius:4px;}
+.pcard-body{padding:9px 10px 10px;}
+.pcard-name{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:1px;line-height:1.3;}
+.pcard-sub{font-size:11px;color:var(--color-text-secondary);margin-bottom:7px;}
+.price-pub{font-size:13px;font-weight:500;color:var(--color-text-primary);}
+.price-pub.strike{text-decoration:line-through;font-size:11px;color:var(--color-text-secondary);font-weight:400;}
+.price-mem{font-size:14px;font-weight:500;color:#C8845A;}
+.price-lock{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--color-text-tertiary);margin-top:1px;}
+.save-tag{background:#E1F5EE;color:#085041;font-size:10px;padding:1px 6px;border-radius:3px;margin-top:3px;display:inline-block;}
+
+.cta-banner{margin:0 16px 16px;border-radius:12px;background:#3D2B1F;padding:16px;}
+.cta-eyebrow{font-size:10px;color:#F5C4B3;letter-spacing:1px;margin-bottom:6px;font-weight:500;}
+.cta-title{font-size:16px;font-weight:500;color:white;margin-bottom:4px;line-height:1.3;}
+.cta-sub{font-size:12px;color:#B4AFA9;margin-bottom:14px;line-height:1.5;}
+.cta-btn{width:100%;background:#C8845A;color:white;border:none;border-radius:8px;padding:11px;font-size:13px;font-weight:500;cursor:pointer;}
+.cta-proof{display:flex;gap:12px;margin-top:10px;}
+.proof-item{font-size:11px;color:#B4AFA9;display:flex;align-items:center;gap:4px;}
+.proof-dot{width:4px;height:4px;border-radius:50%;background:#C8845A;flex-shrink:0;}
+
+.cta-footer{margin:0 16px 20px;border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:14px 16px;text-align:center;}
+.cta-footer-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px;}
+.cta-footer-sub{font-size:12px;color:var(--color-text-secondary);margin-bottom:12px;}
+.cta-footer-btn{width:100%;background:#C8845A;color:white;border:none;border-radius:8px;padding:10px;font-size:13px;font-weight:500;cursor:pointer;}
+
+.dim-section{padding:0 16px;margin-bottom:10px;}
+.dim-title{font-size:11px;color:var(--color-text-secondary);margin-bottom:8px;font-weight:500;letter-spacing:0.5px;}
+.dim-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.dim-chip{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:5px 10px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;}
+.dim-chip.on{border-color:#C8845A;color:#C8845A;background:#FAECE7;}
+
+.tab-bar{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:14px;}
+.tab{flex:1;padding:10px;text-align:center;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-0.5px;}
+.tab.on{color:#C8845A;border-bottom-color:#C8845A;font-weight:500;}
+
+.plan-section{padding:0 16px;}
+.plan-card{border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:14px;margin-bottom:10px;cursor:pointer;}
+.plan-card.picked{border:2px solid #C8845A;background:#FAECE7;}
+.plan-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.plan-name{font-size:14px;font-weight:500;color:var(--color-text-primary);}
+.plan-tag{font-size:10px;color:#993C1D;background:#F5C4B3;padding:2px 7px;border-radius:4px;font-weight:500;}
+.plan-price{font-size:18px;font-weight:500;color:#C8845A;}
+.plan-price span{font-size:12px;color:var(--color-text-secondary);font-weight:400;}
+.perk{font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;align-items:center;gap:5px;}
+.perk-ok{color:#3B6D11;font-size:13px;}
+.perk-no{color:var(--color-text-tertiary);font-size:13px;}
+.pay-box{background:var(--color-background-secondary);border-radius:10px;padding:14px;margin-bottom:12px;}
+.pay-inp{width:100%;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:7px;padding:9px 11px;font-size:13px;color:var(--color-text-primary);margin-bottom:8px;}
+.pay-row{display:flex;gap:8px;}
+.pay-total{display:flex;justify-content:space-between;font-size:13px;padding:10px 0 4px;border-top:0.5px solid var(--color-border-tertiary);}
+.pay-btn{width:100%;background:#C8845A;color:white;border:none;border-radius:8px;padding:12px;font-size:14px;font-weight:500;cursor:pointer;margin-bottom:8px;}
+.line-btn{width:100%;background:#06C755;color:white;border:none;border-radius:8px;padding:11px;font-size:13px;font-weight:500;cursor:pointer;}
+
+.unlock-wrap{padding:32px 20px 24px;text-align:center;}
+.unlock-circle{width:60px;height:60px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.unlock-h{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px;}
+.unlock-sub{font-size:13px;color:var(--color-text-secondary);margin-bottom:20px;line-height:1.6;}
+.unlock-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;text-align:left;}
+.ug-item{background:var(--color-background-secondary);border-radius:8px;padding:10px 11px;}
+.ug-h{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;}
+.ug-s{font-size:11px;color:var(--color-text-secondary);}
+.enter-btn{width:100%;background:#C8845A;color:white;border:none;border-radius:8px;padding:12px;font-size:14px;font-weight:500;cursor:pointer;}
+
+.view{display:none;}
+.view.on{display:block;}
+.back-row{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:4px;}
+.back-btn{background:transparent;border:none;color:var(--color-text-secondary);font-size:18px;cursor:pointer;line-height:1;}
+
+.mode-toggle{display:flex;align-items:center;gap:0;border:0.5px solid var(--color-border-tertiary);border-radius:8px;overflow:hidden;}
+.mt-btn{padding:5px 10px;font-size:11px;color:var(--color-text-secondary);background:transparent;border:none;cursor:pointer;}
+.mt-btn.on{background:#3D2B1F;color:#F5C4B3;}
+</style>
+
+<div class="app" id="app">
+
+<div class="view on" id="v-browse">
+  <div class="topbar">
+    <div class="logo">SOFTN</div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="mode-toggle">
+        <button class="mt-btn on" id="mt-guest" onclick="setMode(false)">訪客</button>
+        <button class="mt-btn" id="mt-member" onclick="setMode(true)">會員</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+      <input type="text" placeholder="搜尋燈飾、沙發、地毯…" id="search-inp" oninput="doSearch()">
+    </div>
+  </div>
+
+  <div style="padding:0 16px 10px;">
+    <div class="dim-title">風格</div>
+    <div class="dim-chips" id="dim-style">
+      <div class="dim-chip on" data-val="all" onclick="toggleDim(this,'style')">全部</div>
+      <div class="dim-chip" data-val="nordic" onclick="toggleDim(this,'style')">北歐</div>
+      <div class="dim-chip" data-val="japandi" onclick="toggleDim(this,'style')">日式侘寂</div>
+      <div class="dim-chip" data-val="muji" onclick="toggleDim(this,'style')">無印</div>
+      <div class="dim-chip" data-val="industrial" onclick="toggleDim(this,'style')">工業風</div>
+    </div>
+  </div>
+
+  <div style="padding:0 16px 10px;">
+    <div class="dim-title">類別</div>
+    <div class="dim-chips" id="dim-cat">
+      <div class="dim-chip on" data-val="all" onclick="toggleDim(this,'cat')">全部</div>
+      <div class="dim-chip" data-val="light" onclick="toggleDim(this,'cat')">燈飾</div>
+      <div class="dim-chip" data-val="sofa" onclick="toggleDim(this,'cat')">沙發</div>
+      <div class="dim-chip" data-val="chair" onclick="toggleDim(this,'cat')">椅類</div>
+      <div class="dim-chip" data-val="rug" onclick="toggleDim(this,'cat')">地毯</div>
+      <div class="dim-chip" data-val="deco" onclick="toggleDim(this,'cat')">擺件</div>
+    </div>
+  </div>
+
+  <div style="padding:0 16px 10px;">
+    <div class="dim-title">產地</div>
+    <div class="dim-chips" id="dim-origin">
+      <div class="dim-chip on" data-val="all" onclick="toggleDim(this,'origin')">全部</div>
+      <div class="dim-chip" data-val="zhongshan" onclick="toggleDim(this,'origin')">中山</div>
+      <div class="dim-chip" data-val="foshan" onclick="toggleDim(this,'origin')">佛山</div>
+      <div class="dim-chip" data-val="jingde" onclick="toggleDim(this,'origin')">景德鎮</div>
+    </div>
+  </div>
+
+  <div class="sort-row">
+    <span class="sort-label" id="result-count">顯示 6 件商品</span>
+    <select class="sort-select" onchange="doSort(this.value)">
+      <option value="default">推薦排序</option>
+      <option value="price-asc">價格低到高</option>
+      <option value="price-desc">價格高到低</option>
+      <option value="saving">省最多優先</option>
+    </select>
+  </div>
+
+  <div id="cta-top"></div>
+
+  <div class="grid" id="product-grid"></div>
+
+  <div id="cta-foot"></div>
+</div>
+
+<div class="view" id="v-join">
+  <div class="back-row">
+    <button class="back-btn" onclick="go('v-browse')">←</button>
+    <span style="font-size:14px;font-weight:500;color:var(--color-text-primary);">成為 SOFTN 會員</span>
+  </div>
+  <div class="tab-bar" style="margin:0 16px 14px;border-radius:0;">
+    <div class="tab on" onclick="pickPlan(this,'pro')" id="ptab-pro">設計師專業版</div>
+    <div class="tab" onclick="pickPlan(this,'basic')" id="ptab-basic">一般版</div>
+  </div>
+  <div class="plan-section">
+    <div class="plan-card picked" id="pc-pro" onclick="pickPlan(document.getElementById('ptab-pro'),'pro')">
+      <div class="plan-head">
+        <div>
+          <div class="plan-name">設計師專業版</div>
+          <div class="plan-tag" style="margin-top:3px;">最多設計師選擇</div>
+        </div>
+        <div class="plan-price">NT$12,000<span>/年</span></div>
+      </div>
+      <div class="perk"><span class="perk-ok">✓</span>全目錄產地 FOB 直購價解鎖</div>
+      <div class="perk"><span class="perk-ok">✓</span>無浮水印高清商品圖庫</div>
+      <div class="perk"><span class="perk-ok">✓</span>3D 模型一鍵下載</div>
+      <div class="perk"><span class="perk-ok">✓</span>智慧報價單生成器</div>
+      <div class="perk"><span class="perk-ok">✓</span>破損全額包賠保障</div>
+      <div class="perk"><span class="perk-ok">✓</span>LINE 即時推播 + 專屬採購助理</div>
+    </div>
+    <div class="plan-card" id="pc-basic" onclick="pickPlan(document.getElementById('ptab-basic'),'basic')">
+      <div class="plan-head">
+        <div><div class="plan-name">一般版</div></div>
+        <div class="plan-price">NT$3,600<span>/年</span></div>
+      </div>
+      <div class="perk"><span class="perk-ok">✓</span>精選 30 SKU 商品瀏覽</div>
+      <div class="perk"><span class="perk-ok">✓</span>基本報價單功能</div>
+      <div class="perk"><span class="perk-no">✗</span><span style="color:var(--color-text-tertiary);">不含產地直購價</span></div>
+    </div>
+    <div class="pay-box">
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:10px;">付款資訊</div>
+      <input class="pay-inp" type="text" placeholder="信用卡號碼">
+      <div class="pay-row">
+        <input class="pay-inp" type="text" placeholder="MM/YY" style="flex:1;">
+        <input class="pay-inp" type="text" placeholder="CVV" style="width:70px;">
+      </div>
+      <div class="pay-total">
+        <span>設計師專業版 · 年費</span>
+        <span style="font-weight:500;color:#C8845A;">NT$12,000</span>
+      </div>
+    </div>
+    <button class="pay-btn" onclick="go('v-unlock')">確認付款並解鎖會員</button>
+    <button class="line-btn" onclick="go('v-unlock')">LINE Pay 付款</button>
+    <div style="text-align:center;margin-top:12px;font-size:11px;color:var(--color-text-tertiary);padding-bottom:20px;">破損全額包賠 · 隨時可取消 · 台灣本地客服</div>
+  </div>
+</div>
+
+<div class="view" id="v-unlock">
+  <div class="topbar">
+    <div class="logo">SOFTN</div>
+    <div class="member-badge"><span class="line-dot"></span>專業會員</div>
+  </div>
+  <div class="unlock-wrap">
+    <div class="unlock-circle">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2"><path d="M8 11V7a4 4 0 0 1 8 0v4"/><rect x="3" y="11" width="18" height="11" rx="2"/><circle cx="12" cy="16" r="1" fill="#0F6E56"/></svg>
+    </div>
+    <div class="unlock-h">會員解鎖成功</div>
+    <div class="unlock-sub">歡迎加入 SOFTN 設計師社群。<br>你現在可以看到所有產地直購價。</div>
+    <div class="unlock-grid">
+      <div class="ug-item"><div class="ug-h">產地直購價</div><div class="ug-s">市價 40–60%，無中間商</div></div>
+      <div class="ug-item"><div class="ug-h">高清圖庫</div><div class="ug-s">無浮水印，提案直接用</div></div>
+      <div class="ug-item"><div class="ug-h">3D 模型</div><div class="ug-s">一鍵下載，CAD 可用</div></div>
+      <div class="ug-item"><div class="ug-h">破損全賠</div><div class="ug-s">廣東驗貨中心把關</div></div>
+    </div>
+    <button class="enter-btn" onclick="enterMember()">進入會員商品目錄</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+const products=[
+  {id:1,name:'Nordic 弧形落地燈',sub:'中山廠 · 燈飾',cat:'light',style:'nordic',origin:'zhongshan',
+   img:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&q=80',
+   pub:'NT$8,500',mem:'NT$3,100',saving:'省 64%',savingN:64},
+  {id:2,name:'侘寂布藝三人沙發',sub:'佛山廠 · 家具',cat:'sofa',style:'japandi',origin:'foshan',
+   img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80',
+   pub:'NT$32,000',mem:'NT$11,500',saving:'省 64%',savingN:64},
+  {id:3,name:'黃銅雙頭壁燈',sub:'中山廠 · 燈飾',cat:'light',style:'industrial',origin:'zhongshan',
+   img:'https://images.unsplash.com/photo-1513506003901-1e6a35949bbb?w=400&q=80',
+   pub:'NT$6,800',mem:'NT$2,400',saving:'省 65%',savingN:65},
+  {id:4,name:'麻棉混紡地毯 200×300',sub:'佛山廠 · 布藝',cat:'rug',style:'muji',origin:'foshan',
+   img:'https://images.unsplash.com/photo-1588625500633-a0cd518f0f24?w=400&q=80',
+   pub:'NT$7,400',mem:'NT$2,800',saving:'省 62%',savingN:62},
+  {id:5,name:'無印實木主人椅',sub:'佛山廠 · 椅類',cat:'chair',style:'muji',origin:'foshan',
+   img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80',
+   pub:'NT$9,800',mem:'NT$3,600',saving:'省 63%',savingN:63},
+  {id:6,name:'景德鎮手工陶瓷組',sub:'景德鎮廠 · 擺件',cat:'deco',style:'japandi',origin:'jingde',
+   img:'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&q=80',
+   pub:'NT$3,600',mem:'NT$1,100',saving:'省 69%',savingN:69},
+];
+
+let isMember=false;
+let filters={style:'all',cat:'all',origin:'all'};
+let searchQ='';
+let sortMode='default';
+
+function filteredProducts(){
+  let list=products.filter(p=>{
+    if(filters.style!=='all'&&p.style!==filters.style)return false;
+    if(filters.cat!=='all'&&p.cat!==filters.cat)return false;
+    if(filters.origin!=='all'&&p.origin!==filters.origin)return false;
+    if(searchQ&&!p.name.includes(searchQ)&&!p.sub.includes(searchQ))return false;
+    return true;
+  });
+  if(sortMode==='price-asc') list=[...list].sort((a,b)=>parseInt(a.pub.replace(/\D/g,''))-parseInt(b.pub.replace(/\D/g,'')));
+  if(sortMode==='price-desc') list=[...list].sort((a,b)=>parseInt(b.pub.replace(/\D/g,''))-parseInt(a.pub.replace(/\D/g,'')));
+  if(sortMode==='saving') list=[...list].sort((a,b)=>b.savingN-a.savingN);
+  return list;
+}
+
+function renderGrid(){
+  const list=filteredProducts();
+  document.getElementById('result-count').textContent='顯示 '+list.length+' 件商品';
+  const topCta=document.getElementById('cta-top');
+  const footCta=document.getElementById('cta-foot');
+
+  if(!isMember){
+    topCta.innerHTML=`<div class="cta-banner" style="margin-top:4px;">
+      <div class="cta-eyebrow">DESIGNER MEMBERSHIP</div>
+      <div class="cta-title">解鎖產地直購價<br>省下 60% 採購成本</div>
+      <div class="cta-sub">入會前 = 市價。入會後 = 產地直送甜甜價，無中間商。一張訂單即回本。</div>
+      <button class="cta-btn" onclick="go('v-join')">立即解鎖會員價格 →</button>
+      <div class="cta-proof">
+        <div class="proof-item"><div class="proof-dot"></div>40% 節省工時</div>
+        <div class="proof-item"><div class="proof-dot"></div>破損全額包賠</div>
+        <div class="proof-item"><div class="proof-dot"></div>10–14天交期</div>
+      </div>
+    </div>`;
+    footCta.innerHTML=`<div class="cta-footer">
+      <div class="cta-footer-title">還在猶豫？</div>
+      <div class="cta-footer-sub">一張燈飾訂單的利潤差距就超過年費。設計師專業版 NT$12,000/年。</div>
+      <button class="cta-footer-btn" onclick="go('v-join')">查看會員方案 →</button>
+    </div>`;
+  } else {
+    topCta.innerHTML='';
+    footCta.innerHTML='';
+  }
+
+  document.getElementById('product-grid').innerHTML=list.map(p=>{
+    if(isMember){
+      return `<div class="pcard">
+        <div class="pcard-img"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="origin-tag">${p.sub.split('·')[0].trim()}</div></div>
+        <div class="pcard-body">
+          <div class="pcard-name">${p.name}</div>
+          <div class="pcard-sub">${p.sub}</div>
+          <div class="price-pub strike">${p.pub}</div>
+          <div class="price-mem">${p.mem}</div>
+          <div class="save-tag">${p.saving}</div>
+        </div>
+      </div>`;
+    } else {
+      return `<div class="pcard">
+        <div class="pcard-img">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" style="filter:brightness(0.92);">
+          <div class="origin-tag">${p.sub.split('·')[0].trim()}</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">${p.name}</div>
+          <div class="pcard-sub">${p.sub}</div>
+          <div class="price-pub">${p.pub}</div>
+          <div class="price-lock">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 11V7a4 4 0 0 1 8 0v4"/><rect x="3" y="11" width="18" height="11" rx="2"/></svg>
+            會員價格已鎖定
+          </div>
+        </div>
+      </div>`;
+    }
+  }).join('');
+}
+
+function setMode(val){
+  isMember=val;
+  document.getElementById('mt-guest').classList.toggle('on',!val);
+  document.getElementById('mt-member').classList.toggle('on',val);
+  renderGrid();
+}
+
+function toggleDim(el,dim){
+  document.querySelectorAll('#dim-'+dim+' .dim-chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  filters[dim]=el.dataset.val;
+  renderGrid();
+}
+
+function doSearch(){
+  searchQ=document.getElementById('search-inp').value.trim();
+  renderGrid();
+}
+
+function doSort(v){
+  sortMode=v;
+  renderGrid();
+}
+
+function go(viewId){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.getElementById(viewId).classList.add('on');
+  document.getElementById('app').scrollTop=0;
+}
+
+function pickPlan(tab,plan){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  tab.classList.add('on');
+  document.getElementById('pc-pro').classList.toggle('picked',plan==='pro');
+  document.getElementById('pc-basic').classList.toggle('picked',plan==='basic');
+}
+
+function enterMember(){
+  setMode(true);
+  go('v-browse');
+}
+
+renderGrid();
+</script>
